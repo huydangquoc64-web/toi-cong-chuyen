@@ -1,0 +1,1784 @@
+/* ==========================================================================
+   TỚI CÔNG CHUYỆN! — HẺM TIA LỬA · UI ROUND 2 (AGENTS 01–05 + NPC 08–12)
+   Loaded right after styles.css and menu.css.
+   Preserves the approved menu.css flat dark-alley aesthetic:
+     --sun: #ffd15d | --paper: #fff4d9 | --night: #080f19
+     --line: #ffffff32 | --mint: #8de1cc
+     Fonts: "Bungee" & "Be Vietnam Pro"
+   Strict rules:
+     - NO rainbow gradient buttons
+     - NO neon outer-glow button borders
+     - NO decorative emojis on UI action buttons
+   ========================================================================== */
+
+:root {
+  --sun: #ffd15d;
+  --paper: #fff4d9;
+  --night: #080f19;
+  --line: #ffffff32;
+  --mint: #8de1cc;
+  --alley-panel: #0b1722;
+  --alley-card: #101d30;
+  --alley-elevated: #162840;
+  --alley-border: #384c66;
+  --danger-flat: #e64858;
+}
+
+/* ==========================================================================
+   P0 · AGENT 01 — COMPACT 2-COLUMN CHARACTER & ALLY HUD (<= 120px @ 1366x768)
+   ========================================================================== */
+
+.hud-left {
+  width: min(308px, 42vw);
+  gap: 5px;
+  z-index: 21;
+}
+
+.hud-player-card {
+  --hero-accent: var(--sun);
+  position: relative;
+  background: #0b1624f2;
+  border: 1px solid var(--alley-border);
+  border-left: 3px solid var(--hero-accent);
+  border-radius: 8px;
+  padding: 6px 9px;
+  box-shadow: 0 3px 0 var(--night);
+  font-family: "Be Vietnam Pro", sans-serif;
+  color: var(--paper);
+}
+
+.hud-player-card .hud-card-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+}
+
+/* Left Column: Crisp Pixel Portrait + Stacked Combat Power Pill Underneath */
+.hud-col-avatar,
+.hud-player-card .hud-portrait-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.hud-avatar-frame-v6 {
+  width: 54px;
+  height: 54px;
+  background: #112131;
+  border: 1.5px solid var(--hero-accent, var(--sun));
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 2px 0 var(--night);
+}
+
+/* Support both upgraded .hud-col-avatar and legacy .hud-portrait-box */
+.hud-player-card > .hud-card-main > .hud-portrait-box {
+  position: static;
+  width: auto;
+  height: auto;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+#hud-portrait-img,
+.hud-portrait-img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: #112131;
+  border: 1.5px solid var(--hero-accent, var(--sun));
+  border-radius: 6px;
+  display: block;
+  filter: none;
+}
+
+.hud-avatar-frame-v6 #hud-portrait-img {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+}
+
+#hud-power-pill,
+.hud-power-pill {
+  position: static;
+  inset: auto;
+  transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  height: 16px;
+  padding: 0 5px;
+  background: #16293d;
+  color: var(--sun);
+  border: 1px solid #48607e;
+  border-radius: 4px;
+  font: 700 10px/1 "Be Vietnam Pro", sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+/* Right Column: Name + Gold, HP (+ Shield), Resource (+ Guard Stacks), Ult [Q] */
+.hud-col-bars,
+.hud-player-card .hud-bars-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.hud-player-card .hud-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0;
+  min-height: 17px;
+}
+
+#hud-class-name,
+.hud-player-card .hud-class-name {
+  flex: 1;
+  min-width: 0;
+  font: 700 13.5px/1.2 "Be Vietnam Pro", sans-serif;
+  color: var(--paper);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 0 var(--night);
+}
+
+#hud-gold,
+.hud-player-card .hud-gold {
+  flex-shrink: 0;
+  background: #122234;
+  border: 1px solid #4a5d73;
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--sun);
+  font: 700 12px/1.2 "Be Vietnam Pro", sans-serif;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+/* Bars: Flat, high-contrast, zero garbled text even at 1-5% fill */
+.hud-player-card .bar-wrap {
+  position: relative;
+  margin: 0;
+  background: var(--night);
+  border: 1px solid #354963;
+  outline: none;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+.hud-player-card .bar-fill::after,
+.hud-player-card .res-bar::after,
+.hud-player-card .ult-bar.ult-ready::before {
+  display: none;
+}
+
+.hud-player-card .hp-bar {
+  height: 18px;
+  border-color: #633548;
+}
+
+.hud-player-card .hp-bar.shield-active {
+  border-color: var(--mint);
+}
+
+.hud-player-card .hp-fill {
+  background: #e0364c;
+}
+
+.hud-player-card #hud-hp-ghost {
+  background: #fff4d999;
+  box-shadow: none;
+}
+
+.hud-player-card .res-bar {
+  height: 14px;
+}
+
+.hud-player-card .ult-bar {
+  height: 13px;
+}
+
+.hud-player-card .ult-fill {
+  background: #e69d28;
+  animation: none;
+}
+
+.hud-player-card .ult-bar.ult-ready {
+  border-color: var(--sun);
+  outline: none;
+  box-shadow: none;
+  animation: none;
+}
+
+.hud-player-card .ult-bar.ult-ready .ult-fill {
+  background: var(--sun);
+}
+
+/* High-contrast stroked bar labels: 100% legible at 0%, 1%, 5%, or 100% fill */
+.hud-player-card .bar-label {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  font: 700 11px/1 "Be Vietnam Pro", sans-serif;
+  color: #ffffff;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2.4px var(--night);
+  text-shadow:
+    0 1px 0 var(--night),
+    1px 0 0 var(--night),
+    -1px 0 0 var(--night),
+    0 -1px 0 var(--night);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.hud-player-card .hp-bar .bar-label {
+  font-size: 11.5px;
+}
+
+.hud-player-card .hp-bar.shield-active #hud-hp-text {
+  justify-content: flex-start;
+  padding-right: 112px;
+}
+
+/* Chú Bảo Vệ [E] Cửa Sắt Shield Sub-Pill Overlay */
+.hud-shield-pill {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #09232be8;
+  border: 1px solid var(--mint);
+  color: var(--sun);
+  font: 700 9.5px/1.15 "Be Vietnam Pro", sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hud-shield-pill.hidden,
+.hud-guard-pill.hidden {
+  display: none !important;
+}
+
+/* Chú Bảo Vệ Inline Guard Stacks (Đứng gác 0..3) */
+.hud-player-card .res-bar.has-guard #hud-res-text {
+  justify-content: flex-start;
+  padding-right: 78px;
+}
+
+.hud-guard-pill {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #142538eb;
+  border: 1px solid var(--sun);
+  color: var(--mint);
+  font: 700 9.5px/1.15 "Be Vietnam Pro", sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Active Buffs Strip (#hud-buff-strip): 0px when empty, max 5 icons + "+N" tray */
+#hud-status-tags:empty,
+#hud-synergy-bar:empty,
+#hud-perk-icons:empty,
+#hud-buff-strip:empty {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.hud-buff-strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  min-height: 24px;
+  flex-wrap: nowrap;
+}
+
+.hud-buff-pill {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 1px;
+  background: #122235;
+  border: 1px solid #455c78;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: var(--paper);
+}
+
+.hud-buff-pill.tier-gold {
+  border-color: var(--sun);
+}
+
+.hud-buff-pill.tier-mint {
+  border-color: var(--mint);
+}
+
+.hud-buff-pill img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+  pointer-events: none;
+}
+
+.hud-buff-stack {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  padding: 0 2.5px;
+  background: var(--night);
+  color: var(--sun);
+  border: 1px solid #455c78;
+  border-radius: 3px;
+  font: 700 8.5px/1.1 "Be Vietnam Pro", sans-serif;
+  pointer-events: none;
+}
+
+.hud-buff-more-btn {
+  height: 24px;
+  min-width: 28px;
+  padding: 0 6px;
+  background: #172b42;
+  color: var(--sun);
+  border: 1px solid var(--sun);
+  border-radius: 4px;
+  font: 700 11px/1 "Be Vietnam Pro", sans-serif;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.hud-buff-more-btn:hover {
+  background: var(--sun);
+  color: #151821;
+}
+
+.hud-buff-popover {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  z-index: 36;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px;
+  max-width: 240px;
+  background: var(--alley-panel);
+  border: 1px solid var(--alley-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+}
+
+.hud-buff-tooltip {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  z-index: 38;
+  width: max-content;
+  max-width: 248px;
+  padding: 6px 8px;
+  background: var(--night);
+  border: 1px solid var(--sun);
+  border-radius: 6px;
+  color: var(--paper);
+  font: 500 11.5px/1.35 "Be Vietnam Pro", sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.72);
+  pointer-events: auto;
+}
+
+.hud-buff-tooltip strong {
+  display: block;
+  color: var(--sun);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+/* Compact 1-Line Allies List (#hud-allies -> .ally-row-v6) */
+#hud-allies {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#hud-allies:empty {
+  display: none;
+}
+
+.ally-row-v6 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 8px;
+  min-height: 24px;
+  background: #0b1624e8;
+  border: 1px solid #354963;
+  border-left: 3px solid var(--mint);
+  border-radius: 6px;
+  font: 600 11.5px/1.2 "Be Vietnam Pro", sans-serif;
+  color: var(--paper);
+}
+
+.ally-row-v6.is-guarded {
+  border-left-color: var(--sun);
+}
+
+.ally-row-v6.is-downed {
+  background: #36111be8;
+  border-color: var(--danger-flat);
+  border-left-color: var(--sun);
+}
+
+.ally-ident-v6 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ally-name-v6 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+
+.ally-ai-tag,
+.summary-ai-tag {
+  flex-shrink: 0;
+  padding: 0.5px 4px;
+  background: #1b3147;
+  border: 1px solid #537191;
+  border-radius: 3px;
+  color: var(--mint);
+  font: 700 9.5px/1.15 "Be Vietnam Pro", sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.ally-guard-tag {
+  flex-shrink: 0;
+  padding: 0.5px 5px;
+  background: #1b2c26;
+  border: 1px solid var(--mint);
+  border-radius: 3px;
+  color: var(--mint);
+  font: 700 9.5px/1.15 "Be Vietnam Pro", sans-serif;
+}
+
+.ally-vitals-v6 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ally-hp-mini-track {
+  width: 52px;
+  height: 6px;
+  background: var(--night);
+  border: 1px solid #2b3e57;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ally-hp-mini-fill {
+  height: 100%;
+  background: #2ecc71;
+}
+
+.ally-hp-num {
+  font: 700 11px/1 "Be Vietnam Pro", sans-serif;
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+.ally-revive-alert {
+  padding: 1px 6px;
+  background: var(--sun);
+  color: #151821;
+  border-radius: 3px;
+  font: 700 10.5px/1.2 "Be Vietnam Pro", sans-serif;
+  white-space: nowrap;
+}
+
+/* Fix hotbar Space keycap clipping noticed in game.jpg */
+.hotbar-slot.slot-dash.ready {
+  overflow: visible;
+}
+
+/* ==========================================================================
+   P0 · AGENT 02 — STRICTLY SCOPED PERK SELECTION MODAL (#perk-modal ONLY)
+   ========================================================================== */
+
+#perk-modal .dialog-panel {
+  width: min(920px, 100%);
+  background: var(--alley-panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+  padding: clamp(14px, 2vw, 24px);
+  color: var(--paper);
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+
+#perk-modal #perk-synergy-preview,
+#perk-modal .perk-synergy-preview {
+  display: none !important;
+}
+
+#perk-modal .dialog-header-flex {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+#perk-modal .dialog-title {
+  font: 400 clamp(18px, 2.2vw, 28px)/1.25 "Bungee", sans-serif;
+  color: var(--paper);
+  text-shadow: none;
+}
+
+#perk-modal .perk-economy-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+#perk-modal .perk-economy-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+#perk-modal .perk-team-gold {
+  padding: 6px 10px;
+  background: #122334;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--sun);
+  font: 700 13px/1.2 "Be Vietnam Pro", sans-serif;
+  white-space: nowrap;
+}
+
+#perk-modal #btn-reroll-perks {
+  min-height: 38px;
+  padding: 7px 12px;
+  background: #162a3f;
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: none;
+  text-shadow: none;
+  font: 700 13px/1.2 "Be Vietnam Pro", sans-serif;
+  cursor: pointer;
+}
+
+#perk-modal #btn-reroll-perks:hover:not(:disabled) {
+  border-color: var(--sun);
+  color: var(--sun);
+  background: #1b334c;
+  translate: 0 -1px;
+}
+
+#perk-modal #btn-reroll-perks:disabled {
+  opacity: 0.55;
+  color: #96a7b8;
+  cursor: not-allowed;
+  translate: none;
+}
+
+#perk-modal .perk-reroll-reason {
+  font: 600 11.5px/1.25 "Be Vietnam Pro", sans-serif;
+  color: #f39c8b;
+}
+
+#perk-modal .perk-reroll-reason:empty {
+  display: none;
+}
+
+#perk-modal #perk-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+#perk-modal .perk-card-v6 {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 10px;
+  padding: 14px;
+  background: var(--alley-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: none;
+  color: var(--paper);
+  transition: border-color 0.14s ease, translate 0.14s ease;
+}
+
+#perk-modal .perk-card-v6:hover {
+  border-color: var(--sun);
+  translate: 0 -2px;
+}
+
+#perk-modal .perk-card-v6.is-class-perk {
+  border-top: 3px solid var(--sun);
+}
+
+#perk-modal .perk-card-v6.is-upgrade {
+  border-top: 3px solid var(--mint);
+}
+
+#perk-modal .perk-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+#perk-modal .perk-status-label {
+  display: inline-block;
+  padding: 2px 7px;
+  background: #16293e;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 700 11px/1.3 "Be Vietnam Pro", sans-serif;
+  color: var(--mint);
+}
+
+#perk-modal .perk-card-v6.is-class-perk .perk-status-label {
+  color: var(--sun);
+  border-color: #ffd15d66;
+}
+
+#perk-modal .perk-key-hint {
+  background: var(--night);
+  color: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font: 700 11px/1.25 monospace;
+}
+
+#perk-modal .perk-identity-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+#perk-modal .perk-icon-frame {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#perk-modal .perk-pixel-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+
+#perk-modal .perk-fallback-glyph {
+  font-size: 26px;
+  line-height: 1;
+}
+
+#perk-modal .perk-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+#perk-modal .perk-card-name {
+  font: 700 15px/1.25 "Be Vietnam Pro", sans-serif;
+  color: var(--sun);
+  margin: 0;
+}
+
+#perk-modal .perk-level-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 1.5px 6px;
+  background: #0b1420;
+  border: 1px solid #3c526e;
+  border-radius: 4px;
+  font: 700 11.5px/1.25 "Be Vietnam Pro", sans-serif;
+  color: var(--paper);
+}
+
+#perk-modal .perk-effect-desc {
+  margin: 0;
+  font: 500 13px/1.5 "Be Vietnam Pro", sans-serif;
+  color: #e4ecf5;
+  flex: 1;
+}
+
+/* Contextual Synergy Milestone Box on each card */
+#perk-modal .perk-synergy-box {
+  padding: 8px 10px;
+  background: #0a1420;
+  border: 1px solid #2e425c;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+#perk-modal .perk-synergy-box.milestone-hit {
+  background: #14262e;
+  border-color: var(--sun);
+}
+
+#perk-modal .perk-synergy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font: 700 12px/1.3 "Be Vietnam Pro", sans-serif;
+  color: var(--paper);
+}
+
+#perk-modal .perk-milestone-pill {
+  padding: 1px 6px;
+  background: var(--sun);
+  color: #151821;
+  border-radius: 3px;
+  font: 700 10.5px/1.2 "Be Vietnam Pro", sans-serif;
+  white-space: nowrap;
+}
+
+#perk-modal .perk-synergy-bonus {
+  font: 500 11.5px/1.4 "Be Vietnam Pro", sans-serif;
+  color: #b8c8d8;
+}
+
+#perk-modal .perk-synergy-box.milestone-hit .perk-synergy-bonus {
+  color: var(--mint);
+  font-weight: 600;
+}
+
+/* Flat Yellow Primary Action Button (No gradients, no glow, no decorative emojis) */
+#perk-modal .perk-choose-btn,
+#perk-modal .perk-continue-btn {
+  margin-top: auto;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 14px;
+  background: var(--sun);
+  color: #151821;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  font: 700 14px/1.2 "Be Vietnam Pro", sans-serif;
+  clip-path: polygon(0 6px, 6px 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+#perk-modal .perk-choose-btn:hover:not(:disabled),
+#perk-modal .perk-continue-btn:hover:not(:disabled) {
+  background: #ffe398;
+  color: #151821;
+}
+
+#perk-modal .perk-choose-btn kbd {
+  background: rgba(8, 15, 25, 0.16);
+  color: #151821;
+  border: 1px solid rgba(8, 15, 25, 0.38);
+  box-shadow: none;
+  padding: 0 5px;
+  border-radius: 3px;
+  font: 700 11px/1.25 monospace;
+}
+
+#perk-modal .perk-empty-state {
+  grid-column: 1 / -1;
+  padding: 24px 18px;
+  background: var(--alley-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+#perk-modal .perk-empty-msg {
+  margin: 0;
+  font: 700 15px/1.4 "Be Vietnam Pro", sans-serif;
+  color: var(--paper);
+}
+
+#perk-modal .perk-continue-btn {
+  max-width: 220px;
+}
+
+/* ==========================================================================
+   P0 · AGENT 03 — VICTORY & DEFEAT SUMMARY MODAL (#summary-modal)
+   ========================================================================== */
+
+#summary-modal .dialog-panel {
+  width: min(680px, 100%);
+  background: var(--alley-panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+  padding: clamp(16px, 2.4vw, 26px);
+  color: var(--paper);
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+
+#summary-modal .summary-header-v6 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+#summary-modal #summary-title {
+  margin: 0;
+  font: 400 clamp(20px, 2.8vw, 32px)/1.2 "Bungee", sans-serif;
+  color: var(--sun);
+  text-shadow: none;
+}
+
+#summary-modal.is-defeat #summary-title {
+  color: var(--paper);
+}
+
+#summary-modal .summary-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+#summary-modal .summary-zones-line {
+  margin: 0;
+  font: 600 14px/1.35 "Be Vietnam Pro", sans-serif;
+  color: #cad8e6;
+}
+
+#summary-modal .summary-rewards-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#summary-modal .summary-reward-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font: 700 13px/1.25 "Be Vietnam Pro", sans-serif;
+  background: #132436;
+  border: 1px solid var(--line);
+}
+
+#summary-modal .summary-reward-pill.sparks-pill {
+  color: var(--mint);
+  border-color: #8de1cc66;
+}
+
+#summary-modal .summary-reward-pill.gold-pill {
+  color: var(--sun);
+  border-color: #ffd15d66;
+}
+
+#summary-modal #summary-awards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#summary-modal .summary-player-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  background: var(--alley-card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sun);
+  border-radius: 6px;
+}
+
+#summary-modal .summary-player-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+#summary-modal .summary-portrait-img {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: var(--night);
+  border: 1px solid var(--alley-border);
+  border-radius: 6px;
+}
+
+#summary-modal .summary-player-ident {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+#summary-modal .summary-name-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+#summary-modal .summary-player-name {
+  font: 700 14px/1.25 "Be Vietnam Pro", sans-serif;
+  color: var(--paper);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#summary-modal .summary-award-title {
+  font: 700 12.5px/1.3 "Be Vietnam Pro", sans-serif;
+  color: var(--sun);
+}
+
+#summary-modal .summary-award-title:empty {
+  display: none;
+}
+
+#summary-modal .summary-player-stat {
+  font: 600 12.5px/1.35 "Be Vietnam Pro", sans-serif;
+  color: #c5d4e3;
+  text-align: right;
+  max-width: 44%;
+}
+
+/* Strict Footer Hierarchy: ONLY #btn-play-again is yellow (#ffd15d)! */
+#summary-modal .dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+#summary-modal #btn-summary-titles,
+#summary-modal #btn-back-lobby,
+#summary-modal .summary-btn-secondary {
+  background: #142436 !important;
+  color: var(--paper) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  clip-path: none !important;
+  min-height: 44px;
+  padding: 10px 16px;
+  font: 700 14px/1.2 "Be Vietnam Pro", sans-serif;
+  text-transform: none;
+  cursor: pointer;
+}
+
+#summary-modal #btn-summary-titles:hover,
+#summary-modal #btn-back-lobby:hover {
+  border-color: var(--paper) !important;
+  color: var(--sun) !important;
+  background: #1a2e45 !important;
+}
+
+#summary-modal #btn-play-again,
+#summary-modal .summary-btn-primary {
+  background: var(--sun) !important;
+  color: #151821 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  min-height: 44px;
+  min-width: 148px;
+  padding: 10px 22px;
+  font: 700 15px/1.2 "Be Vietnam Pro", sans-serif;
+  text-transform: none;
+  clip-path: polygon(0 6px, 6px 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 0 100%) !important;
+  cursor: pointer;
+}
+
+#summary-modal #btn-play-again:hover {
+  background: #ffe398 !important;
+  color: #151821 !important;
+}
+
+/* ==========================================================================
+   P1 · AGENT 04 — READABLE, EDGE-AWARE COMIC SPEECH BUBBLES
+   ========================================================================== */
+
+.comic-bubble {
+  --bubble-accent: var(--sun);
+  --bubble-bg: #fff7e2;
+  --bubble-fg: #141829;
+  --bubble-ink: #0b0e1c;
+  --tail-x: 0px;
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 12px));
+  background: var(--bubble-bg);
+  background-image: none;
+  color: var(--bubble-fg);
+  border: 2px solid var(--bubble-ink);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 #070b14, 0 6px 14px rgba(0, 0, 0, 0.38);
+  padding: 7px 11px;
+  max-width: min(260px, calc(100vw - 24px));
+  min-width: 78px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  pointer-events: none;
+  z-index: 19;
+  will-change: left, top, opacity;
+}
+
+.comic-bubble.has-speaker {
+  padding-top: 11px;
+}
+
+/* Hero theme: warm cream paper */
+.comic-bubble.is-hero {
+  --bubble-bg: #fff7e2;
+  --bubble-fg: #141829;
+  --bubble-ink: #0b0e1c;
+}
+
+/* Neutral NPC theme: street-teal / ivory card — NEVER enemy red! */
+.comic-bubble.is-npc {
+  --bubble-bg: #eefaf6;
+  --bubble-fg: #0c2224;
+  --bubble-ink: #4bc7b0;
+  --bubble-accent: #4bc7b0;
+  background-color: #eefaf6;
+  border-color: #4bc7b0;
+  box-shadow: 0 3px 0 #08171b, 0 6px 14px rgba(0, 0, 0, 0.36);
+}
+
+/* Enemy Mob & Boss dark slate themes */
+.comic-bubble.is-mob {
+  --bubble-bg: #141b2d;
+  --bubble-fg: #fff4d9;
+  --bubble-ink: #ff4757;
+  --bubble-accent: #ff4757;
+  background-color: #141b2d;
+  color: #fff4d9;
+  border-color: #ff4757;
+  box-shadow: 0 3px 0 var(--night), 0 6px 14px rgba(0, 0, 0, 0.48);
+}
+
+.comic-bubble.is-boss {
+  --bubble-bg: #141b2d;
+  --bubble-fg: #fff4d9;
+  --bubble-ink: #ffd15d;
+  --bubble-accent: #ffd15d;
+  background-color: #141b2d;
+  color: #fff4d9;
+  border-color: #ffd15d;
+  z-index: 20;
+}
+
+/* Dynamic Tail Offset via --tail-x so corner bubbles always point at speaker */
+.comic-bubble::before {
+  left: calc(50% + var(--tail-x, 0px));
+  border-top-color: var(--bubble-ink);
+}
+
+.comic-bubble.is-npc::before {
+  border-top-color: #4bc7b0;
+}
+
+.comic-bubble.is-mob::before {
+  border-top-color: #ff4757;
+}
+
+.comic-bubble.is-boss::before {
+  border-top-color: #ffd15d;
+}
+
+.comic-bubble::after {
+  left: calc(50% + var(--tail-x, 0px));
+  border-top-color: var(--bubble-bg);
+}
+
+.comic-bubble-speaker {
+  position: absolute;
+  top: -11px;
+  left: 9px;
+  max-width: calc(100% - 18px);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--bubble-accent, var(--sun));
+  color: #0b0e1c;
+  border: 1.5px solid #0b0e1c;
+  font: 700 12px/1.25 "Be Vietnam Pro", sans-serif;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.comic-bubble.is-mob:not(.is-boss) .comic-bubble-speaker {
+  color: #ffffff;
+}
+
+.comic-bubble.is-boss .comic-bubble-speaker,
+.comic-bubble.is-npc .comic-bubble-speaker {
+  color: #0b0e1c;
+}
+
+.comic-bubble-text {
+  font: 600 14px/1.4 "Be Vietnam Pro", sans-serif;
+  word-break: break-word;
+}
+
+.comic-bubble-emoji {
+  display: inline-block;
+  margin-left: 4px;
+  font-style: normal;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   P1 · AGENT 05 — ROLE-BASED AUTO-REACTION & MANUAL EMOJI LAYER
+   ========================================================================== */
+
+.reaction-emoji-pop {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  background: #0b1624e8;
+  border: 1.5px solid var(--sun);
+  border-radius: 999px;
+  color: var(--paper);
+  font: 700 16px/1 "Be Vietnam Pro", sans-serif;
+  box-shadow: 0 3px 0 var(--night);
+  pointer-events: none;
+  z-index: 20;
+  animation: emojiBadgePop 0.2s cubic-bezier(0.2, 1.3, 0.35, 1) both;
+}
+
+.reaction-emoji-pop.is-manual {
+  z-index: 21;
+  border-color: var(--mint);
+  font-size: 15px;
+}
+
+.reaction-emoji-pop .reaction-emoji-label {
+  font-size: 11.5px;
+  color: var(--paper);
+}
+
+@keyframes emojiBadgePop {
+  from {
+    opacity: 0;
+    scale: 0.55;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ==========================================================================
+   AGENTS 08–12 — NON-BLOCKING NPC CHOICE BAR & HỒ SƠ KHẨU NGHIỆP CODEX
+   ========================================================================== */
+
+#npc-choice-bar,
+.npc-choice-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(10px, env(safe-area-inset-bottom)) + 74px);
+  transform: translateX(-50%);
+  z-index: 30; /* Above touch joysticks, below blocking dialogs. */
+  width: min(620px, calc(100vw - 20px));
+  background: #0b1722f5;
+  border: 1px solid var(--alley-border);
+  border-top: 2px solid var(--mint);
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+  color: var(--paper);
+  font-family: "Be Vietnam Pro", sans-serif;
+  pointer-events: auto;
+}
+
+.npc-choice-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 12.5px;
+}
+
+.npc-choice-speaker {
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.npc-choice-prompt {
+  color: var(--paper);
+  font-weight: 500;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.npc-choice-walk-hint {
+  font-size: 11px;
+  color: #9ab0c4;
+  flex-shrink: 0;
+}
+
+.npc-choice-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.npc-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 40px;
+  padding: 7px 10px;
+  background: #132538;
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: none;
+  text-shadow: none;
+  font: 700 13px/1.25 "Be Vietnam Pro", sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.npc-choice-btn:hover:not(:disabled) {
+  border-color: var(--sun);
+  color: var(--sun);
+  background: #193049;
+}
+
+.npc-choice-btn.is-primary:not(:disabled) {
+  background: var(--sun);
+  color: #151821;
+  border-color: var(--sun);
+}
+
+.npc-choice-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.npc-choice-btn-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+}
+
+.npc-choice-btn-top kbd {
+  background: var(--night);
+  color: var(--sun);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  padding: 0 5px;
+  border-radius: 3px;
+  font: 700 10.5px/1.2 monospace;
+}
+
+.npc-choice-btn.is-primary .npc-choice-btn-top kbd {
+  background: rgba(8, 15, 25, 0.16);
+  color: #151821;
+}
+
+.npc-choice-cost {
+  color: var(--sun);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.npc-choice-btn.is-primary .npc-choice-cost {
+  color: #151821;
+}
+
+.npc-choice-sub {
+  font: 500 11.5px/1.3 "Be Vietnam Pro", sans-serif;
+  color: #bdcde0;
+}
+
+.npc-choice-btn.is-primary .npc-choice-sub {
+  color: #222938;
+}
+
+/* Hồ Sơ Khẩu Nghiệp (#codex-modal) */
+#codex-modal .dialog-panel {
+  width: min(880px, 100%);
+  max-height: 90dvh;
+  background: var(--alley-panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(14px, 2.2vw, 24px);
+  color: var(--paper);
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+
+#codex-modal .dialog-header-flex {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+#codex-modal .dialog-title {
+  font: 400 clamp(18px, 2.4vw, 28px)/1.25 "Bungee", sans-serif;
+  color: var(--paper);
+  text-shadow: none;
+}
+
+#codex-modal .codex-close-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  background: #142436;
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 700 13.5px/1.2 "Be Vietnam Pro", sans-serif;
+  cursor: pointer;
+}
+
+#codex-modal .codex-close-btn:hover {
+  border-color: var(--sun);
+  color: var(--sun);
+}
+
+#codex-modal .codex-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+#codex-modal .codex-stat-box {
+  padding: 8px 10px;
+  background: var(--alley-card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+#codex-modal .codex-stat-val {
+  display: block;
+  font: 700 16px/1.2 "Be Vietnam Pro", sans-serif;
+  color: var(--sun);
+}
+
+#codex-modal .codex-stat-lbl {
+  font-size: 11.5px;
+  color: #b8c8d8;
+}
+
+#codex-modal .codex-section-title {
+  margin: 14px 0 8px;
+  font: 400 15px/1.3 "Bungee", sans-serif;
+  color: var(--mint);
+}
+
+#codex-modal .codex-npc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#codex-modal .codex-entry-card {
+  padding: 11px 12px;
+  background: var(--alley-card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#codex-modal .codex-entry-card.is-undiscovered {
+  background: #0c1624;
+  border-style: dashed;
+  color: #9ab0c4;
+}
+
+#codex-modal .codex-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#codex-modal .codex-entry-name {
+  font: 700 14px/1.25 "Be Vietnam Pro", sans-serif;
+  color: var(--sun);
+}
+
+#codex-modal .codex-entry-card.is-undiscovered .codex-entry-name {
+  color: #a9bacb;
+}
+
+#codex-modal .codex-entry-badge {
+  padding: 1px 6px;
+  border-radius: 3px;
+  font: 700 10.5px/1.2 "Be Vietnam Pro", sans-serif;
+  background: #16293d;
+  border: 1px solid var(--line);
+  color: var(--mint);
+}
+
+#codex-modal .codex-secret-line,
+#codex-modal .codex-quote-line,
+#codex-modal .codex-clue-line {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+#codex-modal .codex-clue-line {
+  color: #9bb1c7;
+  font-style: italic;
+}
+
+#codex-modal .codex-quote-line {
+  color: var(--paper);
+}
+
+#codex-modal .codex-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* ==========================================================================
+   RESPONSIVE RULES: SHRINK PORTRAIT FIRST (36x36) BEFORE FONT SIZE!
+   Targets: 1366x768, 1024x600, 844x390, 390x844 — zero HUD/Boss/Touch overlap
+   ========================================================================== */
+
+@media (max-width: 1024px), (max-height: 620px) {
+  /* Keep portrait visible & shrink to 36x36 BEFORE reducing font sizes */
+  .hud-player-card .hud-portrait-box,
+  .hud-col-avatar {
+    display: flex !important;
+  }
+
+  .hud-avatar-frame-v6,
+  #hud-portrait-img,
+  .hud-portrait-img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hud-avatar-frame-v6 #hud-portrait-img {
+    width: 34px;
+    height: 34px;
+  }
+
+  #hud-power-pill,
+  .hud-power-pill {
+    min-width: 38px;
+    height: 14px;
+    padding: 0 4px;
+    font-size: 9.5px;
+  }
+
+  .hud-left {
+    width: min(246px, 42vw);
+  }
+
+  .hud-player-card {
+    padding: 5px 7px;
+  }
+
+  .hud-player-card .hud-card-main {
+    gap: 6px;
+  }
+
+  /* Keep font sizes readable while portrait absorbs space reduction */
+  #hud-class-name,
+  .hud-player-card .hud-class-name {
+    font-size: 12.5px;
+  }
+
+  #hud-gold,
+  .hud-player-card .hud-gold {
+    font-size: 11.5px;
+  }
+
+  .hud-center {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 40vw;
+  }
+
+  #boss-bar-panel,
+  .boss-bar-panel {
+    width: min(360px, 40vw);
+  }
+}
+
+@media (max-width: 760px) {
+  #perk-modal #perk-cards {
+    grid-template-columns: 1fr;
+  }
+
+  #perk-modal .dialog-header-flex {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #perk-modal .perk-economy-cluster {
+    align-items: flex-start;
+  }
+
+  #perk-modal .perk-economy-top {
+    justify-content: flex-start;
+  }
+
+  #codex-modal .codex-stats-strip,
+  #codex-modal .codex-npc-grid,
+  #codex-modal .codex-achievements-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .comic-bubble-text {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .hud-left {
+    width: min(216px, 56vw);
+  }
+
+  #hud-class-name,
+  .hud-player-card .hud-class-name {
+    font-size: 12px;
+  }
+
+  #hud-gold,
+  .hud-player-card .hud-gold {
+    font-size: 11px;
+  }
+
+  /* Prevent Boss Bar & Quest Tracker from overlapping .hud-left or #touch-layer on 390x844 */
+  .hud-center {
+    position: fixed;
+    top: 6px;
+    right: 52px;
+    left: auto;
+    transform: none;
+    align-items: flex-end;
+    max-width: 38vw;
+  }
+
+  #hud-quest-tracker {
+    position: fixed;
+    top: 158px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-width: none;
+  }
+
+  #boss-bar-panel {
+    position: fixed;
+    top: 198px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-width: none;
+  }
+
+  #npc-choice-bar,
+  .npc-choice-bar {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 232px);
+    width: calc(100vw - 16px);
+  }
+
+  #summary-modal .summary-player-row {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  #summary-modal .summary-player-stat {
+    max-width: 100%;
+    width: 100%;
+    text-align: left;
+    padding-left: 54px;
+    font-size: 12px;
+  }
+
+  #summary-modal .dialog-actions {
+    justify-content: stretch;
+  }
+
+  #summary-modal .dialog-actions button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-height: 460px) and (orientation: landscape) {
+  /* Compact horizontal mobile (e.g. 844x390): keep center panels high above touch cluster */
+  .hud-left {
+    width: min(232px, 34vw);
+  }
+
+  .hud-center {
+    position: fixed;
+    top: 6px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    max-width: 38vw;
+    align-items: center;
+  }
+
+  #hud-quest-tracker,
+  #boss-bar-panel {
+    position: static;
+    width: min(320px, 38vw);
+  }
+
+  #npc-choice-bar,
+  .npc-choice-bar {
+    bottom: 10px;
+    width: min(420px, 48vw);
+  }
+}
+
+/* ==========================================================================
+   LOBBY 5-HERO FIT, CODEX NAV & CO-OP FULL ROOM NOTICE BANNER
+   ========================================================================== */
+
+@media (min-width: 901px) {
+  #class-grid button {
+    height: clamp(58px, 8.2vh, 86px);
+  }
+}
+
+.kit-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lobby-full-notice {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #241520;
+  border: 1px solid var(--sun);
+  border-left: 3px solid var(--sun);
+  border-radius: 6px;
+  color: var(--paper);
+  font: 600 13px/1.4 "Be Vietnam Pro", sans-serif;
+}
+
+.lobby-full-notice strong {
+  color: var(--sun);
+}
+
+
+#summary-modal [hidden]{display:none!important}
+#new-titles{font-size:14px;color:#ffdc81;line-height:1.4;overflow-wrap:anywhere}
