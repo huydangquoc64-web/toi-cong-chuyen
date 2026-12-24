@@ -306,3 +306,8 @@ html,body{touch-action:auto;font:500 14px/1.5 "Be Vietnam Pro",sans-serif}
 .stash-filter{width:100%;font:inherit;font-size:13px;font-weight:700;padding:7px 10px;color:#f4f1df;background:#17243a;border:1px solid #51617b;border-radius:4px;cursor:pointer}
 .stash-filter:focus-visible{outline:2px solid #ffc852}
 #boss-resists{text-align:center;color:#ffdb87;font-size:13px;font-weight:800;text-shadow:0 1px 3px #000}
+
+.opening h1{width:min(90vw,68vh,740px);aspect-ratio:2/1;background:url(./logo.png) center/contain no-repeat;overflow:hidden}
+.opening h1,.opening h1 span{font-size:0;text-shadow:none;-webkit-text-stroke:0}
+.opening .episode{margin-top:1em}
+@media(max-height:520px) and (orientation:landscape){.opening h1{width:min(46vw,82vh)}.opening .episode{margin-top:0}}
